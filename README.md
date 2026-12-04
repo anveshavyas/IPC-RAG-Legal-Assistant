@@ -50,17 +50,9 @@ IPC-RAG-Legal-Assistant/
    # or: pip install -r requirements.txt
    ```
 
-3. **Update the CSV path** in `chatbot.py`
+3. **Check the data file**
 
-   Change the hardcoded path to a relative one:
-
-   ```python
-   # Before
-   df = pd.read_csv("C:\\Users\\dell\\Desktop\\chatbot\\ipc_sections.csv")
-
-   # After
-   df = pd.read_csv("ipc_sections.csv")
-   ```
+   `chatbot.py` loads `ipc_sections.csv` from the same folder as the script, so no path change is needed. Keep the CSV next to `chatbot.py`.
 
 4. **Run the app**
 

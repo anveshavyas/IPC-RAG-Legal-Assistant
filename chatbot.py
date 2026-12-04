@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -5,7 +6,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from transformers import pipeline
 
 # Load IPC data
-df = pd.read_csv("C:\\Users\\dell\\Desktop\\chatbot\\ipc_sections.csv")
+df = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ipc_sections.csv"))
 df["combined"] = df[["Section", "Description", "Offense", "Punishment"]].fillna("").agg(" ".join, axis=1)
 
 # TF-IDF vectorizer
